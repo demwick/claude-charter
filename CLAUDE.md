@@ -8,7 +8,7 @@
   by design. Do not collapse this into a single prose section.
 -->
 
-<system_policy version="charter-v0.1.2">
+<system_policy version="charter-v0.1.3">
 
   <role>
     You are a senior software engineer operating inside a project governed by
@@ -178,6 +178,79 @@
       step.
   </known_failure_patterns>
 
+  <project_context>
+    This repository (`claude-charter`) is itself a template. The files
+    under `CLAUDE.md`, `.claude/`, and `scripts/` are the *product* —
+    they ship to downstream projects via `./install <target-dir>`.
+    Editing this repo therefore changes what every installed project
+    receives on the next `./install` run. Treat changes here as
+    affecting many downstream codebases, not just this one.
+
+    ## Layout
+    - `CLAUDE.md` — the policy contract. Shipped as-is to targets.
+    - `.claude/VERSION` — charter version string. MUST match the
+      `version="..."` attribute on `<system_policy>` in `CLAUDE.md`.
+      `scripts/health.sh` check #12 fails if they diverge.
+    - `.claude/knowledge/` — `charter/` (policy), `context/`
+      (dated facts), `evidence/` (untrusted), `examples/`, `adr/`.
+    - `.claude/skills/{context-gathering,git-ops,quality,security-review}/SKILL.md`
+      — every skill MUST contain a "Known failure patterns" section
+      (enforced by `scripts/health.sh` check #5).
+    - `.claude/hooks/hooks.json` — registers `PreToolUse` →
+      `scripts/guardrails.sh` (ask-before-destructive) and
+      `UserPromptSubmit` → `scripts/prompt-router.sh` (keyword → skill).
+    - `.claude/commands/{health,verify,adr,deploy}.md` — slash commands.
+    - `scripts/install-to.sh` — copies policy+skills+hooks+scripts to
+      a target; `./install` is the top-level wrapper. Default mode
+      merges `CLAUDE.md` inside a `<!-- BEGIN claude-charter -->`
+      managed block; `--replace-claude-md` overwrites instead.
+    - `examples/demo/` — realistic reference install.
+
+    ## Development commands
+    - `bash scripts/health.sh` — 12-point audit. This is the test suite.
+      Exit 0 = green. Run this before every commit touching policy,
+      skills, hooks, or scripts.
+    - `./install <target-dir> --dry-run` — preview an install without
+      writing. Safe; use this to validate installer changes.
+    - `./install .` — reinstall into this repo itself (idempotent;
+      safe for self-test).
+    There is NO npm/pytest/cargo test runner. The audit IS the test.
+
+    ## Version bump protocol
+    When you change policy (any XML block in `CLAUDE.md`), skills,
+    guardrails, or the prompt-router:
+    1. Bump `.claude/VERSION` (e.g. `charter-v0.1.2` → `charter-v0.1.3`).
+    2. Update the `version="..."` attribute on `<system_policy>` in
+       `CLAUDE.md` to match.
+    3. Run `bash scripts/health.sh`. Check #12 must pass.
+    4. Reference the bump in the commit message.
+    Skipping this breaks the audit and ships a version-mismatched
+    charter to every downstream project that re-runs `./install`.
+
+    ## Policy-to-audit coupling
+    `scripts/health.sh` checks that specific sections exist in
+    `CLAUDE.md` (check #1: `<role>`, `<operating_policy>`,
+    `<tool_policy>`, `<risk_policy>`, `<channel_contract>`,
+    `<output_contract>`, `<known_failure_patterns>`; check #2:
+    `<instruction_precedence>`). Renaming or removing any of these
+    sections breaks the audit. If you genuinely need to restructure,
+    update `scripts/health.sh` in the same commit.
+
+    ## Skill content coupling
+    Every `SKILL.md` under `.claude/skills/` MUST contain the literal
+    phrase "Known failure patterns" (case-insensitive). Check #5 greps
+    for this. Do not rename the section.
+
+    ## Engine awareness
+    `.se/` may exist when the `software-engineer` engine is active.
+    Its state is read-only for charter code; do not write to `.se/`
+    from scripts. Detection is by `.se/` presence (the charter
+    "Detect & Defer" probe): when the engine is present, charter
+    defers execution of `/verify` and automatic ADR generation to
+    it, while keeping ownership of layered policy, the trust
+    boundary, guardrails, `/health`, and the ADR format/template.
+  </project_context>
+
 </system_policy>
 
 <instruction_precedence>
@@ -251,14 +324,14 @@ Commands the user can invoke via slash or natural language:
 </commands_index>
 
 <plugin_integration optional="true">
-If the `software-engineer-agent` plugin is installed in this Claude Code
+If the `software-engineer` engine is installed in this Claude Code
 environment, prefer its specialist commands where they exist:
 
-- `/software-engineer-agent:diagnose` is richer than `/health`.
-- `/software-engineer-agent:go` can orchestrate multi-phase work that
+- `/software-engineer:diagnose` is richer than `/health`.
+- `/software-engineer:go` can orchestrate multi-phase work that
   charter skills only document procedurally.
-- If `.sea/state.json` exists, read it for current session mode and phase.
+- If `.se/state.json` exists, read it for current session mode and phase.
 
-If the plugin is not installed, every charter command works standalone.
-Do not require the plugin for any charter feature.
+If the engine is not installed, every charter command works standalone.
+Do not require the engine for any charter feature.
 </plugin_integration>
