@@ -22,8 +22,8 @@ script and report the results in a clean, scannable format.
 3. If any `last_verified` dates are older than 30 days with
    `decay_risk: high`, call them out as specific items to re-verify.
 
-4. If the `software-engineer-agent` plugin is detected
-   (`.sea/` exists), suggest that `/software-engineer-agent:diagnose`
+4. If the `software-engineer` engine is detected
+   (`.se/` exists), suggest that `/software-engineer:diagnose`
    can provide a richer runtime-state audit in addition to this one.
 
 ## Report format
