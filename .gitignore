@@ -1,5 +1,5 @@
-# Runtime state from software-engineer-agent plugin (if installed alongside)
-.sea/
+# Runtime state from the software-engineer engine (if installed alongside)
+.se/
 
 # OS
 .DS_Store

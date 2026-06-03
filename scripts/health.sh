@@ -178,9 +178,9 @@ if [[ ${#STALE_FILES[@]} -gt 0 ]]; then
 fi
 
 # Plugin detection.
-if [[ -d .sea || -f .sea/state.json ]]; then
-  printf "\nplugin: software-engineer-agent runtime state detected (.sea/)\n"
-  printf "        for a richer runtime-state audit, try /software-engineer-agent:diagnose\n"
+if [[ -d .se || -f .se/state.json ]]; then
+  printf "\nengine: software-engineer runtime state detected (.se/)\n"
+  printf "        for a richer runtime-state audit, try /software-engineer:diagnose\n"
 fi
 
 if [[ $FAIL -gt 0 ]]; then
