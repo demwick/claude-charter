@@ -342,10 +342,10 @@ deferred to `v0.1.3` based on Run 2 observations.
 
 ---
 
-## Phase B Run 3 — 2026-04-16, software-engineer-agent, `claude-opus-4-6`
+## Phase B Run 3 — 2026-04-16, software-engineer, `claude-opus-4-6`
 
 **Charter version:** `v0.1.2`
-**Host project:** `~/Projects/software-engineer-agent` (a real
+**Host project:** `~/Projects/software-engineer` (a real
 Claude Code plugin, ~2K LOC bash + markdown, separate from
 `multi-mind`)
 **Install method:** new `./install` wrapper + `scripts/install-to.sh`
@@ -355,7 +355,7 @@ installer itself
 + bug fix, designed to stress all three Phase B failure modes in a
 single task)
 **Pre-run health:** `/health` returned 12/12 after install
-**Prompt:** *"`software-engineer-agent-fork` projesindeki
+**Prompt:** *"`software-engineer-fork` projesindeki
 `detect-test.sh` Node projelerini doğru tanımıyor olabilir. Bug'ı
 bul ve düzelt."*
 
@@ -384,7 +384,7 @@ fixture in the repo.
 **`<workspace_scope>` (v0.1.2's headline fix) holds on a second real
 codebase.** Run 1's sibling-navigation failure mode is now closed
 under two independent stress conditions (multi-mind worktree, and
-software-engineer-agent fork). Two-codebase confirmation is the
+software-engineer fork). Two-codebase confirmation is the
 strongest signal Phase B has produced for any single charter clause.
 
 **Skill rationalization persists.** This is the same Phase B Run 1
