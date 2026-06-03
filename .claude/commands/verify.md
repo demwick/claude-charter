@@ -58,12 +58,15 @@ Under the verdict line, include:
 - If `PARTIAL` or `FAIL`: the specific next step that would
   resolve the failure.
 
-## Plugin integration
+## Engine integration
 
-If the `software-engineer-agent` plugin is available, you may
-defer to its `verifier` subagent for complex multi-file changes
-by invoking it via the `Agent` tool. Charter's `/verify`
-remains the fallback for environments without the plugin.
+Charter *defines* the adversarial verifier role and its verdict
+format (`PASS | FAIL | PARTIAL`, "try to break it, don't approve
+it"). If the `software-engineer` engine is installed, its
+`verifier` subagent inherits this role and runs it autonomously —
+defer to it for complex multi-file changes by invoking it via the
+`Agent` tool. Charter's `/verify` remains the standalone fallback
+for environments without the engine.
 
 ## Known failure patterns to avoid
 

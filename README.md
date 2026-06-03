@@ -4,7 +4,7 @@
 
 `claude-charter` is an opinionated, self-auditing scaffold for the `.claude/` directory. It turns the principles from the [Unofficial Claude Code Prompt Playbook](https://github.com/kropdx/unofficial-claude-code-prompt-playbook) into a runnable starter kit — layered policy, trust boundaries, procedure-based skills, anti-rationalization rules, and a built-in adversarial verifier.
 
-Works **standalone**. Composes with [`@demwick/software-engineer-agent`](https://github.com/demwick/software-engineer-agent) when you want full autonomous workflows.
+Works **standalone**. It is also the constitution layer of a three-part toolkit — see [Part of a three-layer toolkit](#part-of-a-three-layer-toolkit).
 
 ---
 
@@ -85,14 +85,69 @@ Plus a **Known failure patterns** block naming the likely shortcuts.
 
 `.claude/hooks/hooks.json` registers a `PreToolUse` hook (`scripts/guardrails.sh`) that asks before destructive actions: `rm -rf`, `git push --force` on main, `.env` reads, `curl | sh`, and more. **Ask, don't silently block.**
 
-## Composing with `software-engineer-agent`
+## Part of a three-layer toolkit
 
-If the [`software-engineer-agent` plugin](https://github.com/demwick/software-engineer-agent) is installed, `claude-charter` detects it and defers verification to the plugin's `/software-engineer-agent:` commands when present. Without the plugin, every charter feature still works — `/verify`, `/health`, and the guardrails hook are fully self-contained.
+`claude-charter` is one of three independent projects that compose into a
+single human-in-the-loop AI engineering workflow. Each works standalone
+and is fully functional on its own; none requires the others to be
+installed.
 
-```
-plugin = engine (autonomous agents, state machine, auto-QA)
-charter = culture   (policy, procedures, trust boundaries, audits)
-```
+| Project | Role | Question it answers |
+|---|---|---|
+| [`software-engineer`](https://github.com/demwick/software-engineer) | **engine** | *how the work gets done* (triage, clarify, spec, plan, execute, Auto-QA) |
+| `claude-charter` (this repo) | **constitution** | *what rules and boundaries apply* (layered policy, trust boundary, guardrails, `/health`, `/verify`, ADR format) |
+| `centaur-layer` | **brake / judgment** | *did the human understand the code* (diff risk score, comprehension questions, Socratic coaching) |
+
+Charter's role in this ecosystem is to **define**; the engine and the
+centaur layer **execute**.
+
+### Detect & Defer
+
+The composition model is **Detect & Defer**. Each project is independent
+and complete on its own. When one project detects another's presence, it
+**defers that responsibility** to it and stops duplicating it internally.
+No project forces you to install the others.
+
+**When the engine is detected** (charter probes for a `.se/` directory),
+charter hands off:
+
+- **execution of `/verify`** — the engine's verifier inherits charter's
+  adversarial role and runs it autonomously.
+- **automatic ADR generation** — the engine produces ADRs, using
+  charter's format and directory.
+
+Charter keeps, in all cases: the **layered policy**, the **trust
+boundary**, the **guardrails** hook, `/health`, and the **ADR
+format/template** definition.
+
+**When the centaur layer is detected**, charter keeps its own guardrails.
+The two operate on different surfaces, so there is no conflict (see
+below).
+
+### Guardrails: two surfaces, no overlap
+
+Charter's guardrails run on the **`PreToolUse`** surface — before the AI
+invokes a tool (`rm -rf`, `git push --force`, reading `.env`,
+`curl | sh`). The centaur layer's hook runs on the **pre-commit** surface
+— at the moment a human commits, scoring the diff. **Charter watches the
+AI's actions; the centaur layer watches the human's commit.** They never
+guard the same event.
+
+### Verification: machine vs. human
+
+Charter **defines** the adversarial verifier: the `/verify` role and its
+verdict format (`PASS | FAIL | PARTIAL`, *"try to break it, don't approve
+it"*). When the engine is installed, its verifier inherits this role and
+runs it autonomously. The centaur layer's check is separate — it
+interrogates the **human**, not the machine, and so stays out of the way.
+
+### ADR ownership
+
+Charter owns the **format and template** of ADRs
+(`.claude/knowledge/adr/`, `0000-template.md`). When the engine is
+installed, the engine is the side that **generates** ADRs — but it writes
+them into charter's directory using charter's template. See
+[`.claude/knowledge/adr/README.md`](.claude/knowledge/adr/README.md).
 
 ## Credits
 
