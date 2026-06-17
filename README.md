@@ -1,5 +1,7 @@
 # claude-charter
 
+![Claude Charter — a versioned, layered contract between you and your AI agent](assets/cover.png)
+
 > Treat your project's AI instructions not as copy, but as a **versioned, layered contract** between you and the agent. Every rule has its own clause. Every clause has precedence. Every violation is verifiable.
 
 `claude-charter` is an opinionated, self-auditing scaffold for the `.claude/` directory. It turns the principles from the [Unofficial Claude Code Prompt Playbook](https://github.com/kropdx/unofficial-claude-code-prompt-playbook) into a runnable starter kit — layered policy, trust boundaries, procedure-based skills, anti-rationalization rules, and a built-in adversarial verifier.
