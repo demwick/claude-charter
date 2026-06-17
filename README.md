@@ -101,6 +101,12 @@ installed.
 Charter's role in this ecosystem is to **define**; the engine and the
 centaur layer **execute**.
 
+> Boundaries and version compatibility are defined canonically in
+> [`ecosystem-contract.md`](https://github.com/demwick/claude-engineering-suite/blob/main/ecosystem-contract.md).
+> This section summarizes; the contract governs. To install the toolkit
+> together, see the [claude-engineering-suite](https://github.com/demwick/claude-engineering-suite)
+> marketplace (charter installs separately as a template).
+
 ### Detect & Defer
 
 The composition model is **Detect & Defer**. Each project is independent
