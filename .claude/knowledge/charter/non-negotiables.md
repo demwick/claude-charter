@@ -8,11 +8,18 @@
      short. Every item below has a reason — keep the reason if you
      keep the rule. -->
 
-## 1. No secrets in code
+## 1. No secrets in code or policy
 
 Secrets, API keys, tokens, and passwords never appear in source files,
 commit messages, test fixtures, or logs. If a secret is accidentally
 committed, rotate it and rewrite history.
+
+This covers policy and prompt files too — `CLAUDE.md`,
+`.claude/knowledge/charter/`, `.claude/skills/*/SKILL.md`. They look
+private because no one reads them directly, but a system prompt is
+substantially reconstructable from a handful of ordinary agent outputs
+(see `<policy_exposure_policy>`), so a credential parked there is a
+credential published.
 
 **Why:** Leaked secrets are often unrecoverable. The cost of
 prevention is minimal; the cost of cleanup is enormous.
