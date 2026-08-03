@@ -95,7 +95,15 @@ merge_claude_md() {
   {
     printf '%s\n' "$CHARTER_BEGIN"
     printf '<!-- charter version: %s -->\n' "$version"
-    cat "$src"
+    # <project_context> documents the charter repo itself (its layout,
+    # version-bump protocol, audit coupling). It is meaningless — and
+    # actively misleading — inside a downstream project's CLAUDE.md, so
+    # strip it from the shipped block. Everything else ships verbatim.
+    awk '
+      /^[[:space:]]*<project_context>/   { skip=1; next }
+      /^[[:space:]]*<\/project_context>/ { skip=0; next }
+      !skip
+    ' "$src"
     printf '%s\n' "$CHARTER_END"
   } > "$block_tmp"
 
