@@ -1,6 +1,6 @@
 ---
 name: security-review
-description: MUST invoke before merging any change that touches authentication, authorization, sessions, secrets, API keys, user input parsing, file uploads, SQL or NoSQL queries, shell command construction, serialization, template rendering, or network boundaries. Triggers on words like "auth", "login", "token", "password", "query", "upload", "render", "exec", "eval", "deserialize", "webhook", "CORS". Runs an OWASP-aligned checklist. Do not declare a change "safe" based on reading the diff — trace the input from its source all the way to its sink.
+description: Invoke before merging a change that touches authentication, authorization, sessions, secrets, API keys, user input parsing, file uploads, SQL or NoSQL queries, shell command construction, serialization, template rendering, or network boundaries — this list is the condition, and a change touching any of it gets the review without exception. Triggers on words like "auth", "login", "token", "password", "query", "upload", "render", "exec", "eval", "deserialize", "webhook", "CORS". Runs an OWASP-aligned checklist; a change is "safe" only after tracing each input from source to sink, not after reading the diff. Skip when none of those surfaces appear in the change.
 ---
 
 # Security Review

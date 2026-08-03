@@ -1,6 +1,6 @@
 ---
 name: git-ops
-description: MUST invoke before creating any branch, staging any file, writing any commit, or opening any pull request. Triggers on phrases like "commit", "branch", "push", "PR", "pull request", "merge", "rebase", "stage". Enforces conventional commits, atomic changes, explicit per-file staging, and asks the user before force-push or shared-branch rewrites. Do not skip this because "it's just one commit" — commit hygiene compounds across a repo's history.
+description: Invoke before creating a branch, staging files, writing a commit, or opening a pull request. Triggers on phrases like "commit", "branch", "push", "PR", "pull request", "merge", "rebase", "stage". This project's procedure is conventional commits, atomic changes, explicit per-file staging, and asking the user before force-push or shared-branch rewrites — and it applies to single commits too, since commit hygiene compounds across a repo's history. Skip when git is only being read (log, blame, diff inspection).
 ---
 
 # Git & Ops

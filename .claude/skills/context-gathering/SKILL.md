@@ -1,6 +1,6 @@
 ---
 name: context-gathering
-description: MUST invoke at the start of any task that touches code you have not already read this session. Triggers when the user asks to modify, debug, extend, explain, or refactor any file or module. Enforces reading the charter policy, the relevant context file, and the target source BEFORE the first edit or test run. Do not skip this because you "already know" the codebase from pattern-matching — files drift from memory between sessions.
+description: Invoke at the start of a task that modifies or reasons about code you have not read this session — modifying, debugging, extending, explaining, or refactoring a file or module. This project's procedure is reading the charter policy, the relevant context file, and the target source before the first edit or test run. Pattern-matching familiarity is not a substitute — files drift from memory between sessions. Skip when you already read the affected files this session, or the task doesn't touch project code.
 ---
 
 # Context Gathering

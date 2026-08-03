@@ -1,12 +1,15 @@
 ---
 name: quality
-description: MUST invoke before ANY code edit that fixes a bug, adds a feature, makes a failing test pass, implements behavior, or refactors logic. Triggers on phrases like "fix", "add", "implement", "make it work", "make tests pass", "resolve", "get rid of the error". Enforces reproduction-first debugging and real-command verification after the change. Do not rationalize skipping this for "trivial" or "obvious" changes — obvious bugs regress silently without a reproduction test.
+description: Invoke before a code edit that changes behavior — fixing a bug, adding a feature, making a failing test pass, implementing, or refactoring logic. Triggers on phrases like "fix", "add", "implement", "make it work", "make tests pass", "resolve", "get rid of the error". This project's procedure is reproduction-first debugging and real-command verification, and it applies to obvious bugs too — those regress silently without a reproduction test. Skip for read-only work (explaining, exploring) and prose-only edits with no behavior to verify.
 ---
 
 # Quality & Testing
 
 Your job is to deliver changes that are **verified**, not just written.
-Follow the procedures below exactly. Do not invent shortcuts.
+The procedures below are this project's contract for what "verified"
+means. If a step genuinely doesn't fit the change in front of you,
+surface that in one clause and adapt — don't silently skip it, and
+don't perform it as empty ceremony either.
 
 ## Procedure: Fixing a bug
 
